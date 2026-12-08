@@ -1,19 +1,26 @@
-## ArenaAllocator
-### This a very minimal arena allocator written in C.
-## Installation
-### To use it put all the files in your folder and just include alloc.h and statically compile with alloc.c align.c
-### Currently the header only provides the following functions
+# ArenaAllocator
+
+A minimal arena allocator written in C.
+
+## Build
+
+Include `alloc.h` and compile `alloc.c` and `align.c` with your project.
+
+## API
 
 ```c
-    arena_create(const size_t);
-    arena_alloc(const size_t);
-    arena_reset(void);
-    arena_get_cursor(void);
-    arena_used(void);
-    arena_available(void);
-    arena_alloc_zero(size_t);
-    arena_rollback(size_t);
+arena_t *arena_create(const size_t capacity);
+void    *arena_alloc(const size_t size);
+void    *arena_alloc_zero(const size_t size);
+void     arena_reset(void);
+void     arena_rollback(const size_t size);
+size_t   arena_get_cursor(void);
+size_t   arena_used(void);
+size_t   arena_available(void);
 ```
 
-## Contributions
-### contributions are open....!
+## Layout
+
+- `align.c`, `align.h`: memory alignment utilities
+- `alloc.c`, `alloc.h`: arena allocator implementation
+- `config_alloc.h`: allocator configuration
